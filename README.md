@@ -1,6 +1,6 @@
 # envguard-cli
 
-[![CI](https://github.com/zubayernibir6-code/envguard-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/zubayernibir6-code/envguard-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/Nibir-tech/envguard-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Nibir-tech/envguard-cli/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
 
@@ -56,7 +56,7 @@ npm install --save-dev @zubayernibir6/envguard-cli
 <summary>Install from source</summary>
 
 ```bash
-git clone https://github.com/zubayernibir6-code/envguard-cli.git
+git clone https://github.com/Nibir-tech/envguard-cli.git
 cd envguard-cli
 npm ci
 npm run build
@@ -328,10 +328,10 @@ jobs:
           node-version: 22
 
       - name: Scan for committed secrets
-        run: npx --yes @zubayernibir6/envguard-cli@0.1.0 scan
+        run: npx --yes @zubayernibir6/envguard-cli@0.1.1 scan
 
       - name: Validate the test environment against .env.example
-        run: npx --yes @zubayernibir6/envguard-cli@0.1.0 check --env .env.test --example .env.example --strict
+        run: npx --yes @zubayernibir6/envguard-cli@0.1.1 check --env .env.test --example .env.example --strict
 ```
 
 Pin a version (as above) for reproducible builds. Add `--json > report.json` to a step

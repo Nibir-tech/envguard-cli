@@ -62,7 +62,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement by contacting the
 project maintainer, Talha Zubayer, through the contact details on the
 maintainer's GitHub profile at
-[github.com/zubayernibir6-code](https://github.com/zubayernibir6-code).
+[github.com/Nibir-tech](https://github.com/Nibir-tech).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

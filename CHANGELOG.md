@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+
+- The GitHub repository moved from `zubayernibir6-code/envguard-cli` to
+  [`Nibir-tech/envguard-cli`](https://github.com/Nibir-tech/envguard-cli). The `repository`,
+  `homepage`, and `bugs` metadata, the documentation links, and the link in the header that
+  `envguard init` writes now point to the new location. The npm package name
+  (`@zubayernibir6/envguard-cli`) and the `envguard` command are unchanged.
+
 ## [0.1.0] - 2026-12-05
 
 First public release, published on npm as `@zubayernibir6/envguard-cli` (the installed
@@ -38,5 +48,6 @@ command is `envguard`).
 - LF line endings enforced through `.gitattributes` and the TypeScript `newLine` option, so
   builds made on Windows still produce a working `#!/usr/bin/env node` binary.
 
-[Unreleased]: https://github.com/zubayernibir6-code/envguard-cli/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/zubayernibir6-code/envguard-cli/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Nibir-tech/envguard-cli/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Nibir-tech/envguard-cli/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/Nibir-tech/envguard-cli/releases/tag/v0.1.0

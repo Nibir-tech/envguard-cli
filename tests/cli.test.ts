@@ -10,7 +10,12 @@ interface PackageJson {
   version: string;
   bin: Record<string, string>;
   publishConfig?: { access?: string };
+  repository: { type: string; url: string };
+  homepage: string;
+  bugs: { url: string };
 }
+
+const REPO_URL = 'https://github.com/Nibir-tech/envguard-cli';
 
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as PackageJson;
 
@@ -86,6 +91,14 @@ describe('packaging', () => {
   it('is published publicly under the scoped name', () => {
     expect(pkg.name).toBe('@zubayernibir6/envguard-cli');
     expect(pkg.publishConfig?.access).toBe('public');
+  });
+
+  it('points repository metadata at the Nibir-tech/envguard-cli repository', () => {
+    expect(pkg.repository).toEqual({ type: 'git', url: `git+${REPO_URL}.git` });
+    expect(pkg.homepage).toBe(`${REPO_URL}#readme`);
+    expect(pkg.bugs).toEqual({ url: `${REPO_URL}/issues` });
+    const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+    expect(readme).toContain(`[![CI](${REPO_URL}/actions/workflows/ci.yml/badge.svg)](${REPO_URL}/actions/workflows/ci.yml)`);
   });
 
   it('uses bin paths that npm does not need to rewrite', () => {

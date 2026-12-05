@@ -14,7 +14,7 @@ envguard-cli is a security tool, so we take vulnerabilities in it seriously.
 or pull requests.**
 
 Report them privately through GitHub's
-[private vulnerability reporting](https://github.com/zubayernibir6-code/envguard-cli/security/advisories/new)
+[private vulnerability reporting](https://github.com/Nibir-tech/envguard-cli/security/advisories/new)
 (**Security** tab → **Report a vulnerability**).
 
 Please include:
