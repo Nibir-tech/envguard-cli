@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-12-05
 
-First public release.
+First public release, published on npm as `@zubayernibir6/envguard-cli` (the installed
+command is `envguard`).
 
 ### Added
 
@@ -34,6 +35,8 @@ First public release.
   for unknown commands, and CI-friendly exit codes (`0` pass, `1` failure).
 - Programmatic API (`checkEnv`, `parseEnv`, `scanPath`, `scanText`, `generateExample`, and more)
   with TypeScript type definitions.
+- LF line endings enforced through `.gitattributes` and the TypeScript `newLine` option, so
+  builds made on Windows still produce a working `#!/usr/bin/env node` binary.
 
 [Unreleased]: https://github.com/zubayernibir6-code/envguard-cli/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/zubayernibir6-code/envguard-cli/releases/tag/v0.1.0

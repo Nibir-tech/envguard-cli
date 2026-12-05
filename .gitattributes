@@ -1,0 +1,4 @@
+# Normalize line endings to LF in the repository and in every checkout, including
+# on Windows. This keeps the `#!/usr/bin/env node` shebang in src/cli.ts (and the
+# emitted dist/cli.js) free of CR characters, which would break the binary.
+* text=auto eol=lf

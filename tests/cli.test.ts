@@ -1,11 +1,22 @@
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { supportsColor } from '../src/io.js';
 import { tokens } from './fixtures/tokens.js';
 import { createTempDir, ROOT, runCli, type TempDir } from './helpers.js';
 
-const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string; bin: Record<string, string> };
+interface PackageJson {
+  name: string;
+  version: string;
+  bin: Record<string, string>;
+  publishConfig?: { access?: string };
+}
+
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as PackageJson;
+
+function readJson(...segments: string[]): { compilerOptions?: { newLine?: string } } {
+  return JSON.parse(readFileSync(join(ROOT, ...segments), 'utf8')) as { compilerOptions?: { newLine?: string } };
+}
 
 const EXAMPLE_ARGS = ['--example', 'examples/.env.example'];
 
@@ -66,8 +77,37 @@ describe('global usage', () => {
   });
 
   it('ships an executable entry point with a node shebang', () => {
-    expect(pkg.bin).toEqual({ envguard: './dist/cli.js' });
+    expect(pkg.bin).toEqual({ envguard: 'dist/cli.js' });
     expect(readFileSync(join(ROOT, 'src', 'cli.ts'), 'utf8').startsWith('#!/usr/bin/env node\n')).toBe(true);
+  });
+});
+
+describe('packaging', () => {
+  it('is published publicly under the scoped name', () => {
+    expect(pkg.name).toBe('@zubayernibir6/envguard-cli');
+    expect(pkg.publishConfig?.access).toBe('public');
+  });
+
+  it('uses bin paths that npm does not need to rewrite', () => {
+    // npm 11 warns '"bin[x]" script name ... was invalid and removed' when it has to
+    // normalize a bin path, for example to strip a leading "./".
+    for (const target of Object.values(pkg.bin)) {
+      expect(target).toBe(posix.normalize(target));
+      expect(target.startsWith('./')).toBe(false);
+    }
+  });
+
+  it('documents the scoped package name for npx and npm install', () => {
+    const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+    expect(readme).toContain('npx @zubayernibir6/envguard-cli check');
+    expect(readme).toContain('npm install -g @zubayernibir6/envguard-cli');
+    expect(readme).not.toMatch(/(?:npx(?: --yes)?|npm install(?: -g| --save-dev)?) envguard-cli/);
+  });
+
+  it('forces LF line endings so the shebang never gets a carriage return', () => {
+    expect(readFileSync(join(ROOT, '.gitattributes'), 'utf8')).toMatch(/^\* text=auto eol=lf$/m);
+    expect(readJson('tsconfig.json').compilerOptions?.newLine).toBe('lf');
+    expect(readJson('tsconfig.build.json').compilerOptions?.newLine).toBe('lf');
   });
 });
 
