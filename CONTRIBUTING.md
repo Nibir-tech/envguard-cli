@@ -83,4 +83,6 @@ test: cover nested .gitignore negation
 
 1. Move the `Unreleased` changelog entries under a new version heading.
 2. Bump `version` in `package.json` (`npm version <patch|minor|major>`).
-3. Push the tag and run `npm publish`. `prepublishOnly` runs every check and the build first.
+3. Run `npm publish --dry-run` and confirm there are no warnings, then push the tag and run
+   `npm publish`. `prepublishOnly` runs every check and the build first. The package is
+   scoped (`@zubayernibir6/envguard-cli`); `publishConfig.access` makes it public.

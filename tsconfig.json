@@ -16,6 +16,7 @@
     "verbatimModuleSyntax": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "newLine": "lf",
     "noEmit": true
   },
   "include": ["src", "tests", "vitest.config.ts"]

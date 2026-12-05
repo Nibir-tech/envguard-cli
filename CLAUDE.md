@@ -4,13 +4,19 @@ Guidance for Claude Code (and other contributors) working in this repository.
 
 ## Project
 
-`envguard-cli` is a zero-runtime-dependency TypeScript CLI (binary: `envguard`) that:
+`envguard-cli` (published on npm as `@zubayernibir6/envguard-cli`) is a zero-runtime-dependency
+TypeScript CLI (binary: `envguard`) that:
 
 - `check`: validates a `.env` file against `.env.example`, including inline schema annotations
 - `scan`: finds accidentally committed secrets and prints masked previews only
 - `init`: generates a value-free `.env.example` from a `.env` file
 
 ESM only (`"type": "module"`), Node.js >= 20, compiled with `tsc` to `dist/`.
+
+Packaging rules: keep `"bin": { "envguard": "dist/cli.js" }` without a leading `./` (npm 11
+otherwise warns that the bin was "invalid and removed"), keep `publishConfig.access` set to
+`public` (scoped packages are private by default), and keep LF line endings
+(`.gitattributes` plus `"newLine": "lf"` in the tsconfigs) so the shebang never gets a CR.
 
 ## Commands
 

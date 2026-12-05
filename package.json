@@ -1,5 +1,5 @@
 {
-  "name": "envguard-cli",
+  "name": "@zubayernibir6/envguard-cli",
   "version": "0.1.0",
   "description": "Zero-dependency CLI to validate .env files against .env.example, type-check values, and catch accidentally committed secrets in CI.",
   "type": "module",
@@ -30,7 +30,7 @@
     "node": ">=20"
   },
   "bin": {
-    "envguard": "./dist/cli.js"
+    "envguard": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -46,6 +46,9 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",

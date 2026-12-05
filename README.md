@@ -37,17 +37,19 @@ envguard check .env against .env.example
 
 ## Installation
 
-Requires Node.js 20 or later.
+Requires Node.js 20 or later. The package is published on npm as
+[`@zubayernibir6/envguard-cli`](https://www.npmjs.com/package/@zubayernibir6/envguard-cli);
+the command it installs is `envguard`.
 
 ```bash
 # Run without installing
-npx envguard-cli check
+npx @zubayernibir6/envguard-cli check
 
 # Or install globally to get the `envguard` command
-npm install -g envguard-cli
+npm install -g @zubayernibir6/envguard-cli
 
 # Or add it to a project
-npm install --save-dev envguard-cli
+npm install --save-dev @zubayernibir6/envguard-cli
 ```
 
 <details>
@@ -326,10 +328,10 @@ jobs:
           node-version: 22
 
       - name: Scan for committed secrets
-        run: npx --yes envguard-cli@0.1.0 scan
+        run: npx --yes @zubayernibir6/envguard-cli@0.1.0 scan
 
       - name: Validate the test environment against .env.example
-        run: npx --yes envguard-cli@0.1.0 check --env .env.test --example .env.example --strict
+        run: npx --yes @zubayernibir6/envguard-cli@0.1.0 check --env .env.test --example .env.example --strict
 ```
 
 Pin a version (as above) for reproducible builds. Add `--json > report.json` to a step
@@ -348,7 +350,7 @@ The functions behind the CLI are exported for use in scripts and tools:
 
 ```ts
 import { readFileSync } from 'node:fs';
-import { checkEnv, generateExample, scanPath } from 'envguard-cli';
+import { checkEnv, generateExample, scanPath } from '@zubayernibir6/envguard-cli';
 
 const result = checkEnv(readFileSync('.env', 'utf8'), readFileSync('.env.example', 'utf8'), {
   strict: true,
