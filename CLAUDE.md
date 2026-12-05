@@ -4,8 +4,10 @@ Guidance for Claude Code (and other contributors) working in this repository.
 
 ## Project
 
-`envguard-cli` (published on npm as `@zubayernibir6/envguard-cli`) is a zero-runtime-dependency
-TypeScript CLI (binary: `envguard`) that:
+`envguard-cli` is a zero-runtime-dependency TypeScript CLI (binary: `envguard`). The GitHub
+repository is `Nibir-tech/envguard-cli`; the npm package is `@zubayernibir6/envguard-cli`. The
+repository owner and the npm scope intentionally differ: do not "fix" one to match the other.
+It provides:
 
 - `check`: validates a `.env` file against `.env.example`, including inline schema annotations
 - `scan`: finds accidentally committed secrets and prints masked previews only

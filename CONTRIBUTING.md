@@ -7,7 +7,7 @@ By participating in this project you agree to abide by the [Code of Conduct](COD
 
 ## Reporting bugs and requesting features
 
-- Search [existing issues](https://github.com/zubayernibir6-code/envguard-cli/issues) first.
+- Search [existing issues](https://github.com/Nibir-tech/envguard-cli/issues) first.
 - Use the **Bug report** or **Feature request** issue template.
 - For bugs, include your envguard version (`envguard --version`), Node.js version, operating
   system, the exact command you ran, and a minimal `.env` / `.env.example` that reproduces it.
@@ -19,7 +19,7 @@ By participating in this project you agree to abide by the [Code of Conduct](COD
 You need Node.js 20 or later and npm.
 
 ```bash
-git clone https://github.com/zubayernibir6-code/envguard-cli.git
+git clone https://github.com/Nibir-tech/envguard-cli.git
 cd envguard-cli
 npm ci
 ```
